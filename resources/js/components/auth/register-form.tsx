@@ -40,7 +40,8 @@ export default function RegisterForm() {
     function toastSuccess() {
         toast.add({
             type: "success",
-            title: "User created succesfully.",
+            title: "Account successfully created! ",
+            description: "You are now logged in.",
             priority: "high",
         });
     }

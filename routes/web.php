@@ -19,5 +19,8 @@ Route::middleware(['guest'])->group(function () {
 });
 
 Route::prefix('app')->middleware(['auth'])->group(function () {
+    // LOGOUT
+    Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
+
     Route::inertia('dashboard', 'app/dashboard')->name('dashboard');
 });

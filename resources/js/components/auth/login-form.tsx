@@ -32,22 +32,14 @@ export default function LoginForm() {
     const toastSuccess = () =>
         toast.add({
             type: "success",
-            title: "User created succesfully.",
+            title: "Welcome back! ",
+            description: "You are now logged in.",
             priority: "high",
         });
-
-    const toastError = (errors: any) => {
-        toast.add({
-            type: "error",
-            title: "User could not be created.",
-            priority: "high",
-        });
-    };
 
     function onSubmit(data: z.infer<typeof formSchema>) {
         router.post(AuthController.login(), data, {
             onSuccess: () => toastSuccess(),
-            // onError: (errors) => toastError(errors),
         });
     }
 

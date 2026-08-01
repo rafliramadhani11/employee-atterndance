@@ -66,6 +66,40 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
 })
-const AuthController = { login, store }
+
+/**
+* @see \App\Http\Controllers\AuthController::logout
+ * @see app/Http/Controllers/AuthController.php:39
+ * @route '/app/logout'
+ */
+export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: logout.url(options),
+    method: 'post',
+})
+
+logout.definition = {
+    methods: ["post"],
+    url: '/app/logout',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\AuthController::logout
+ * @see app/Http/Controllers/AuthController.php:39
+ * @route '/app/logout'
+ */
+logout.url = (options?: RouteQueryOptions) => {
+    return logout.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\AuthController::logout
+ * @see app/Http/Controllers/AuthController.php:39
+ * @route '/app/logout'
+ */
+logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: logout.url(options),
+    method: 'post',
+})
+const AuthController = { login, store, logout }
 
 export default AuthController
