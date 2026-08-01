@@ -1,0 +1,37 @@
+{
+  "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [],
+  "resources/js/components/auth/register-form.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/button.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/card.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/field.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/input.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/label.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/separator.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/components/ui/toast.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/lib/utils.ts": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/pages/auth/register.tsx": [
+    "/build/assets/register-ghS67F-V.js"
+  ],
+  "resources/js/pages/welcome.tsx": [
+    "/build/assets/welcome-CeJ86L3m.js"
+  ],
+  "resources/js/ssr.tsx": []
+}

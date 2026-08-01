@@ -1,0 +1,23 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['guest'])->group(function () {
+    // LANDING PAGE
+    Route::inertia('/', 'welcome')->name('welcome');
+
+    Route::controller(AuthController::class)->group(function () {
+        // LOGIN 
+        Route::inertia('/login', 'auth/login')->name('login');
+        Route::post('/login', 'login')->name('auth.login');
+
+        // REGISTER
+        Route::inertia('/register', 'auth/register')->name('register');
+        Route::post('/register', 'store')->name('auth.register');
+    });
+});
+
+Route::prefix('app')->middleware(['auth'])->group(function () {
+    Route::inertia('dashboard', 'app/dashboard')->name('dashboard');
+});
