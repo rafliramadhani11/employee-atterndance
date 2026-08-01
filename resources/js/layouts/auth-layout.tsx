@@ -2,7 +2,7 @@ import AuthLayoutTemplate from "@/layouts/auth/auth-simple-layout";
 import { Toaster } from "@/components/ui/toast";
 
 export default function AuthLayout({
-    title = "Laravel",
+    title = "Employee Attendance",
     description = "",
     children,
 }: {

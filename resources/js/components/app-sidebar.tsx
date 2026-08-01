@@ -3,15 +3,19 @@ import {
     BarcodeIcon,
     ChevronDown,
     Home,
+    LogOut,
     Plus,
     QrCode,
+    User,
     User2,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
+    DropdownMenuGroup,
     DropdownMenuItem,
+    DropdownMenuLabel,
     DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import {
@@ -33,7 +37,7 @@ export default function AppSidebar() {
     const page = usePage();
 
     return (
-        <Sidebar>
+        <Sidebar variant="inset">
             <SidebarHeader className="m-2">
                 <SidebarMenu>
                     <SidebarMenuItem className="flex items-center gap-3">
@@ -61,10 +65,29 @@ export default function AppSidebar() {
             <SidebarFooter>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton>
-                            <User2 />
-                            <span>{page.props.auth.user?.name}</span>
-                        </SidebarMenuButton>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild className="w-full">
+                                <SidebarMenuButton>
+                                    <User2 />
+                                    <span>{page.props.auth.user?.name}</span>
+                                    <ChevronDown className="ml-auto" />
+                                </SidebarMenuButton>
+                            </DropdownMenuTrigger>
+
+                            <DropdownMenuContent className="w-[--radix-popper-anchor-width] min-w-58">
+                                <DropdownMenuGroup>
+                                    <DropdownMenuLabel>
+                                        My Account
+                                    </DropdownMenuLabel>
+                                    <DropdownMenuItem>
+                                        <User2 /> Profile
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem variant="destructive">
+                                        <LogOut /> Logout
+                                    </DropdownMenuItem>
+                                </DropdownMenuGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     </SidebarMenuItem>
                 </SidebarMenu>
             </SidebarFooter>

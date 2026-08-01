@@ -14,20 +14,18 @@ import { Link } from "@inertiajs/react";
 
 export default function Register() {
     return (
-        <AuthLayout>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Register</CardTitle>
-                    <CardDescription>Register ur account below</CardDescription>
-                    <CardAction>
-                        <Link href={login()}>
-                            <Button variant="link">Login</Button>
-                        </Link>
-                    </CardAction>
-                </CardHeader>
+        <Card>
+            <CardHeader>
+                <CardTitle>Register</CardTitle>
+                <CardDescription>Register ur account below</CardDescription>
+                <CardAction>
+                    <Link href={login()}>
+                        <Button variant="link">Login</Button>
+                    </Link>
+                </CardAction>
+            </CardHeader>
 
-                <RegisterForm />
-            </Card>
-        </AuthLayout>
+            <RegisterForm />
+        </Card>
     );
 }
