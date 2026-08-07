@@ -8,8 +8,9 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "./ui/sidebar";
-import { usePage } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { dashboard } from "@/routes";
+import { index } from "@/routes/user";
 
 export default function AppSidebarContent() {
     const { url } = usePage();
@@ -23,7 +24,7 @@ export default function AppSidebarContent() {
         {
             icon: Users,
             name: "Users",
-            url: "#",
+            url: index.url(),
         },
     ];
 
@@ -38,10 +39,15 @@ export default function AppSidebarContent() {
                                 <SidebarMenuButton
                                     isActive={url === page.url}
                                     render={
-                                        <div className="flex items-center gap-3">
-                                            {page.icon && <page.icon />}
-                                            <a href={page.url}>{page.name}</a>
-                                        </div>
+                                        <Link
+                                            href={page.url}
+                                            className="flex items-center gap-3"
+                                        >
+                                            {page.icon && (
+                                                <page.icon className="size-4" />
+                                            )}
+                                            <span>{page.name}</span>
+                                        </Link>
                                     }
                                 />
                             </SidebarMenuItem>

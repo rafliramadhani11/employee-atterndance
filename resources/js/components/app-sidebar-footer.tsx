@@ -18,13 +18,23 @@ import {
 import { router, usePage } from "@inertiajs/react";
 import { Avatar } from "./ui/avatar";
 import { logout } from "@/routes/auth";
+import { toast } from "./ui/toast";
 
 export default function AppSidebarFooter() {
     const page = usePage();
     const { isMobile } = useSidebar();
 
     const handleLogout = () => {
-        router.post(logout());
+        router.post(logout(), undefined, {
+            onSuccess: () => {
+                toast.add({
+                    type: "success",
+                    title: "You have been logged out. ",
+                    description: "See you next time!",
+                    priority: "high",
+                });
+            },
+        });
     };
 
     return (
@@ -60,9 +70,6 @@ export default function AppSidebarFooter() {
                                 <DropdownMenuLabel>
                                     My Account
                                 </DropdownMenuLabel>
-                                <DropdownMenuItem>
-                                    <User2 /> Profile
-                                </DropdownMenuItem>
                                 <DropdownMenuItem
                                     onClick={handleLogout}
                                     variant="destructive"

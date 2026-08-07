@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest'])->group(function () {
@@ -22,5 +23,11 @@ Route::prefix('app')->middleware(['auth'])->group(function () {
     // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
 
+    // DASHBOARD
     Route::inertia('dashboard', 'app/dashboard')->name('dashboard');
+
+    // USER
+    Route::prefix('user')->controller(UserController::class)->group(function () {
+        Route::get('index', 'index')->name('user.index');
+    });
 });

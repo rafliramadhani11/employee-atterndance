@@ -1,9 +1,11 @@
 import AppHeader from "@/components/app-header";
 import { dashboard } from "@/routes";
+import { Home } from "lucide-react";
 
 export default function Dashbaord() {
     const pages = [
         {
+            icon: Home,
             name: "Dashboard",
             url: dashboard.url(),
         },
