@@ -27,7 +27,7 @@ export default function Welcome() {
                             </div>
 
                             <h1 className="mt-6 max-w-[10ch] text-5xl leading-none font-semibold tracking-[-0.06em] text-foreground sm:text-6xl lg:text-7xl">
-                                Track attendance with a{" "}
+                                Track attendance with a
                                 <span className="text-primary">clean</span> and
                                 modern experience.
                             </h1>

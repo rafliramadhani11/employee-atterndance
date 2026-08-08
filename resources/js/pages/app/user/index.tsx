@@ -1,10 +1,16 @@
 import AppHeader from "@/components/app-header";
-import UserTable from "@/components/app/user/user-table";
+import { columns, User } from "@/components/data-table/users/column";
+import { DataTable } from "@/components/data-table/users/data-table";
 import { index } from "@/routes/user";
-import { User } from "@/components/app/user/columns";
-import { Home, Users } from "lucide-react";
+import { usePage } from "@inertiajs/react";
+import { Home } from "lucide-react";
 
-export default function Index({ users }: { users: User[] }) {
+interface IndexProps {
+    users: User[];
+}
+
+
+export default function Index({ users }: IndexProps) {
     const pages = [
         {
             icon: Home,
@@ -12,8 +18,6 @@ export default function Index({ users }: { users: User[] }) {
             url: index.url(),
         },
     ];
-
-    console.log(users);
 
     return (
         <>
@@ -23,7 +27,7 @@ export default function Index({ users }: { users: User[] }) {
                     <div className="@container/main flex flex-1 flex-col gap-2">
                         <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
                             <div className="px-4 lg:px-6">
-                                <UserTable data={users} />
+                                <DataTable columns={columns} data={users} />
                             </div>
                         </div>
                     </div>

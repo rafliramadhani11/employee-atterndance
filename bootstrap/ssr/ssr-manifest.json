@@ -1,37 +1,115 @@
 {
   "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [],
+  "resources/js/actions/App/Http/Controllers/AuthController.ts": [
+    "/build/assets/field-kSCoR3Dg.js"
+  ],
+  "resources/js/app.tsx": [],
+  "resources/js/components/app-header.tsx": [
+    "/build/assets/app-header-FSlp3Zwj.js"
+  ],
+  "resources/js/components/app-sidebar-content.tsx": [],
+  "resources/js/components/app-sidebar-footer.tsx": [],
+  "resources/js/components/app-sidebar-header.tsx": [],
+  "resources/js/components/app-sidebar.tsx": [],
+  "resources/js/components/app/user/columns.tsx": [
+    "/build/assets/user-D0kFc26w.js"
+  ],
+  "resources/js/components/app/user/data-table.tsx": [
+    "/build/assets/user-D0kFc26w.js"
+  ],
+  "resources/js/components/app/user/user-table.tsx": [
+    "/build/assets/user-D0kFc26w.js"
+  ],
+  "resources/js/components/auth/login-form.tsx": [
+    "/build/assets/login-BH4wSSAu.js"
+  ],
   "resources/js/components/auth/register-form.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/register-C6bsZnf8.js"
+  ],
+  "resources/js/components/dark-mode-toggle.tsx": [
+    "/build/assets/dark-mode-toggle-C-q8E6OZ.js"
+  ],
+  "resources/js/components/theme-provider.tsx": [
+    "/build/assets/theme-provider-DobdwDRa.js"
+  ],
+  "resources/js/components/ui/alert.tsx": [
+    "/build/assets/login-BH4wSSAu.js"
+  ],
+  "resources/js/components/ui/breadcrumb.tsx": [
+    "/build/assets/app-header-FSlp3Zwj.js"
   ],
   "resources/js/components/ui/button.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/button-kwSuQHii.js"
   ],
   "resources/js/components/ui/card.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/card-DXWAeY9j.js"
+  ],
+  "resources/js/components/ui/dropdown-menu.tsx": [
+    "/build/assets/theme-provider-DobdwDRa.js"
   ],
   "resources/js/components/ui/field.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/field-kSCoR3Dg.js"
   ],
   "resources/js/components/ui/input.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/wayfinder-DWR5gBF9.js"
   ],
   "resources/js/components/ui/label.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/field-kSCoR3Dg.js"
   ],
   "resources/js/components/ui/separator.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/wayfinder-DWR5gBF9.js"
+  ],
+  "resources/js/components/ui/sheet.tsx": [
+    "/build/assets/sidebar-B1gu8HVt.js"
+  ],
+  "resources/js/components/ui/sidebar.tsx": [
+    "/build/assets/sidebar-B1gu8HVt.js"
+  ],
+  "resources/js/components/ui/skeleton.tsx": [
+    "/build/assets/sidebar-B1gu8HVt.js"
+  ],
+  "resources/js/components/ui/table.tsx": [
+    "/build/assets/user-D0kFc26w.js"
   ],
   "resources/js/components/ui/toast.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/toast-0BnWnTYl.js"
   ],
+  "resources/js/components/ui/tooltip.tsx": [
+    "/build/assets/sidebar-B1gu8HVt.js"
+  ],
+  "resources/js/hooks/use-mobile.ts": [
+    "/build/assets/sidebar-B1gu8HVt.js"
+  ],
+  "resources/js/layouts/app-layout.tsx": [],
+  "resources/js/layouts/app/app-sidebar-layout.tsx": [],
+  "resources/js/layouts/auth-layout.tsx": [],
+  "resources/js/layouts/auth/auth-simple-layout.tsx": [],
   "resources/js/lib/utils.ts": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/button-kwSuQHii.js"
+  ],
+  "resources/js/pages/app/dashboard.tsx": [
+    "/build/assets/dashboard-BPto-1qx.js"
+  ],
+  "resources/js/pages/app/user/index.tsx": [
+    "/build/assets/user-D0kFc26w.js"
+  ],
+  "resources/js/pages/auth/login.tsx": [
+    "/build/assets/login-BH4wSSAu.js"
   ],
   "resources/js/pages/auth/register.tsx": [
-    "/build/assets/register-ghS67F-V.js"
+    "/build/assets/register-C6bsZnf8.js"
   ],
   "resources/js/pages/welcome.tsx": [
-    "/build/assets/welcome-CeJ86L3m.js"
+    "/build/assets/welcome-D8r98938.js"
   ],
-  "resources/js/ssr.tsx": []
+  "resources/js/routes/auth/index.ts": [],
+  "resources/js/routes/index.ts": [
+    "/build/assets/routes-TH8ixfsG.js"
+  ],
+  "resources/js/routes/user/index.ts": [
+    "/build/assets/user-C0cB0u28.js"
+  ],
+  "resources/js/wayfinder/index.ts": [
+    "/build/assets/wayfinder-DWR5gBF9.js"
+  ]
 }

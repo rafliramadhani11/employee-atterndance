@@ -1,5 +1,13 @@
+import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { type DataTableFeatures, features } from "../data-table-features";
+import {
+    useTable,
+    type ColumnDef,
+    type ColumnFiltersState,
+    type RowData,
+    type SortingState,
+} from "@tanstack/react-table";
 import {
     Table,
     TableBody,
@@ -8,53 +16,67 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import {
-    ColumnDef,
-    flexRender,
-    getCoreRowModel,
-    getPaginationRowModel,
-    useReactTable,
-} from "@tanstack/react-table";
+import { Input } from "@/components/ui/input";
 
-interface DataTableProps<TData, TValue> {
-    columns: ColumnDef<TData, TValue>[];
+interface DataTableProps<TData extends RowData> {
+    columns: ColumnDef<DataTableFeatures, TData>[];
     data: TData[];
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
     columns,
     data,
-}: DataTableProps<TData, TValue>) {
-    const table = useReactTable({
+}: DataTableProps<TData>) {
+    const [sorting, setSorting] = React.useState<SortingState>([]);
+    const [columnFilters, setColumnFilters] =
+        React.useState<ColumnFiltersState>([]);
+
+    const table = useTable({
+        features,
         data,
         columns,
-        getCoreRowModel: getCoreRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
+        onSortingChange: setSorting,
+        onColumnFiltersChange: setColumnFilters,
+        state: {
+            sorting,
+            columnFilters,
+        },
     });
 
     return (
         <div>
-            <Card className="overflow-hidden ">
+            <div className="flex items-center py-4">
+                <Input
+                    placeholder="Filter emails..."
+                    value={
+                        (table
+                            .getColumn("email")
+                            ?.getFilterValue() as string) ?? ""
+                    }
+                    onChange={(event) =>
+                        table
+                            .getColumn("email")
+                            ?.setFilterValue(event.target.value)
+                    }
+                    className="max-w-sm"
+                />
+            </div>
+
+            <div className="overflow-hidden rounded-md border">
                 <Table>
                     <TableHeader>
                         {table.getHeaderGroups().map((headerGroup) => (
                             <TableRow key={headerGroup.id}>
-                                {headerGroup.headers.map((header) => {
-                                    return (
-                                        <TableHead
-                                            className="px-4 py-2"
-                                            key={header.id}
-                                        >
-                                            {header.isPlaceholder
-                                                ? null
-                                                : flexRender(
-                                                      header.column.columnDef
-                                                          .header,
-                                                      header.getContext(),
-                                                  )}
-                                        </TableHead>
-                                    );
-                                })}
+                                {headerGroup.headers.map((header) => (
+                                    <TableHead
+                                        key={header.id}
+                                        className="px-4 py-2"
+                                    >
+                                        {header.isPlaceholder ? null : (
+                                            <table.FlexRender header={header} />
+                                        )}
+                                    </TableHead>
+                                ))}
                             </TableRow>
                         ))}
                     </TableHeader>
@@ -70,13 +92,10 @@ export function DataTable<TData, TValue>({
                                 >
                                     {row.getVisibleCells().map((cell) => (
                                         <TableCell
-                                            className="px-4 py-2"
                                             key={cell.id}
+                                            className="px-4"
                                         >
-                                            {flexRender(
-                                                cell.column.columnDef.cell,
-                                                cell.getContext(),
-                                            )}
+                                            <table.FlexRender cell={cell} />
                                         </TableCell>
                                     ))}
                                 </TableRow>
@@ -93,7 +112,7 @@ export function DataTable<TData, TValue>({
                         )}
                     </TableBody>
                 </Table>
-            </Card>
+            </div>
 
             <div className="flex items-center justify-end space-x-2 py-4">
                 <Button
