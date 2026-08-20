@@ -45,6 +45,7 @@ export function DataTable<TData extends RowData>({
 
     return (
         <div>
+            {/* SEARCH INPUT */}
             <div className="flex items-center py-4">
                 <Input
                     placeholder="Filter emails..."
@@ -62,6 +63,7 @@ export function DataTable<TData extends RowData>({
                 />
             </div>
 
+            {/* TABLE CONTENT */}
             <div className="overflow-hidden rounded-md border">
                 <Table>
                     <TableHeader>
@@ -114,6 +116,7 @@ export function DataTable<TData extends RowData>({
                 </Table>
             </div>
 
+            {/* PAGINATION */}
             <div className="flex items-center justify-end space-x-2 py-4">
                 <Button
                     variant="outline"

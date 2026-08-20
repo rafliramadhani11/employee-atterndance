@@ -5,7 +5,7 @@ import AppSidebarFooter from "./app-sidebar-footer";
 
 export default function AppSidebar() {
     return (
-        <Sidebar variant="inset">
+        <Sidebar variant="inset" collapsible="icon">
             <AppSidebarHeader />
 
             <AppSidebarContent />

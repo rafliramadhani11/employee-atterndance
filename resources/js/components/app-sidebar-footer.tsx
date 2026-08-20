@@ -51,12 +51,12 @@ export default function AppSidebarFooter() {
                                     <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                                         <User2 className="size-4" />
                                     </div>
-                                    <div className="flex flex-col gap-0.5 leading-none">
+                                    <div className="flex flex-col gap-0.5 leading-none group-data-[collapsible=icon]:hidden">
                                         <span className="font-medium">
                                             {page.props.auth.user?.name}
                                         </span>
                                     </div>
-                                    <ChevronsUpDown className="ml-auto" />
+                                    <ChevronsUpDown className="ml-auto group-data-[collapsible=icon]:hidden" />
                                 </SidebarMenuButton>
                             }
                         ></DropdownMenuTrigger>

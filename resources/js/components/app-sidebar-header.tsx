@@ -6,7 +6,10 @@ export default function AppSidebarHeader() {
         <SidebarHeader className="m-2">
             <SidebarMenu>
                 <SidebarMenuItem className="flex items-center gap-3">
-                    <QrCode /> Employee Attendance
+                    <QrCode className="size-5 shrink-0" />
+                    <span className="truncate font-semibold group-data-[collapsible=icon]:hidden">
+                        Employee Attendance
+                    </span>
                 </SidebarMenuItem>
             </SidebarMenu>
         </SidebarHeader>

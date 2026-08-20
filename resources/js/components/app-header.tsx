@@ -19,7 +19,7 @@ export default function AppHeader({
     items,
 }: {
     items: {
-        icon: LucideIcon;
+        icon?: LucideIcon;
         name: string;
         url: string;
     }[];
@@ -44,8 +44,10 @@ export default function AppHeader({
                                 <React.Fragment key={item.name}>
                                     <BreadcrumbItem>
                                         {isCurrentPage ? (
-                                            <BreadcrumbPage className="flex items-center gap-3">
-                                                <item.icon className="size-4" />
+                                            <BreadcrumbPage className="flex items-center gap-2">
+                                                {item.icon && (
+                                                    <item.icon className="size-4" />
+                                                )}
                                                 {item.name}
                                             </BreadcrumbPage>
                                         ) : (
@@ -53,9 +55,11 @@ export default function AppHeader({
                                                 render={
                                                     <Link
                                                         href={item.url}
-                                                        className="flex items-center gap-3"
+                                                        className="flex items-center gap-2"
                                                     >
-                                                        <item.icon className="size-4" />
+                                                        {item.icon && (
+                                                            <item.icon className="size-4" />
+                                                        )}
                                                         {item.name}
                                                     </Link>
                                                 }
